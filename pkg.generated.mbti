@@ -1,0 +1,94 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tomsabay/moon_parquet"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn decode_plain_bools(Bytes, Int32, Int32) -> (Array[Bool], Int32) raise ParquetError
+
+pub fn decode_rle_hybrid(Bytes, Int32, Int32, Int32, Int32) -> Array[Int32] raise ParquetError
+
+pub fn encode_def_levels_v1(Array[Bool]) -> Bytes
+
+pub fn encode_plain_bools(Array[Bool]) -> Bytes
+
+pub fn read_f32_le(Bytes, Int32) -> Double raise ParquetError
+
+pub fn read_f64_le(Bytes, Int32) -> Double raise ParquetError
+
+pub fn read_i32_le(Bytes, Int32) -> Int32 raise ParquetError
+
+pub fn read_i64_le(Bytes, Int32) -> Int64 raise ParquetError
+
+pub fn read_parquet(Bytes, columns? : Array[String]?) -> ParquetTable raise ParquetError
+
+pub fn write_parquet(ParquetTable, row_group_size? : Int32) -> Bytes raise ParquetError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror ParquetError {
+  InvalidFile(String)
+  ThriftError(String)
+  UnsupportedFeature(String)
+  SchemaError(String)
+  ColumnNotFound(String)
+  EncodingError(String)
+}
+pub impl Show for ParquetError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ParquetColumn {
+  BoolCol(Array[Bool?])
+  Int32Col(Array[Int32?])
+  Int64Col(Array[Int64?])
+  FloatCol(Array[Double?])
+  DoubleCol(Array[Double?])
+  BinaryCol(Array[Bytes?])
+  Utf8Col(Array[String?])
+}
+pub fn ParquetColumn::length(Self) -> Int32
+pub fn ParquetColumn::null_count(Self) -> Int32
+pub fn ParquetColumn::parquet_type(Self) -> ParquetType
+
+#derive(Eq, @debug.Debug)
+pub struct ParquetField {
+  name : String
+  col_type : ParquetType
+  nullable : Bool
+}
+pub fn ParquetField::new(String, ParquetType, nullable? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct ParquetTable {
+  fields : Array[ParquetField]
+  columns : Array[ParquetColumn]
+  num_rows : Int32
+  num_row_groups : Int32
+  created_by : String
+  key_value_metadata : Array[(String, String)]
+}
+pub fn ParquetTable::column(Self, String) -> ParquetColumn raise ParquetError
+pub fn ParquetTable::equals_data(Self, Self) -> Bool
+pub fn ParquetTable::fields(Self) -> Array[ParquetField]
+pub fn ParquetTable::new(Array[(String, ParquetColumn)], created_by? : String, metadata? : Array[(String, String)]) -> Self raise ParquetError
+pub fn ParquetTable::num_columns(Self) -> Int32
+pub fn ParquetTable::num_rows(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ParquetType {
+  Boolean
+  Int32
+  Int64
+  Float
+  Double
+  ByteArray
+  Utf8
+}
+pub fn ParquetType::short_name(Self) -> String
+
+// Type aliases
+
+// Traits
