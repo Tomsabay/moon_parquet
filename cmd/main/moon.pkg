@@ -1,0 +1,8 @@
+import {
+  "tomsabay/moon_parquet" @pq,
+  "moonbitlang/x/fs",
+  "moonbitlang/core/env",
+  "moonbitlang/core/debug",
+}
+
+pkgtype(kind: "executable")
